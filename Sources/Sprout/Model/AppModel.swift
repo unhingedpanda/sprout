@@ -147,6 +147,15 @@ final class AppModel {
         for removed in update["torrents_removed"]?.array ?? [] {
             if let hash = removed.string { rawTorrents[hash] = nil }
         }
+        // A hybrid torrent added from a v1 magnet takes its v2 ID once metadata arrives, and the
+        // engine never lists the old ID as removed: drop it, keeping any selection on the new ID.
+        for (id, fields) in rawTorrents {
+            let v1 = fields.string("infohash_v1").lowercased()
+            guard v1 != id, rawTorrents[v1] != nil else { continue }
+            rawTorrents[v1] = nil
+            if selection.remove(v1) != nil { selection.insert(id) }
+            if awaitingSelection.remove(v1) != nil { awaitingSelection.insert(id) }
+        }
         if update["full_update"]?.bool == true { categoryFolders = [:] }
         var names = Set(categories), labels = Set(tags)
         for (name, info) in update["categories"]?.object ?? [:] {
