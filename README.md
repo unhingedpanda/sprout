@@ -40,7 +40,7 @@ Sprout is not an official qBittorrent product.
 
 ```sh
 brew install cmake ninja qtbase qttools boost
-git clone https://github.com/qbittorrent/qBittorrent.git --branch release-5.3.0 ../../oss/qbt-engine-src
+git clone https://github.com/qbittorrent/qBittorrent.git --branch release-5.3.1 ../../oss/qbt-engine-src
 scripts/build-static-engine.sh
 ```
 
