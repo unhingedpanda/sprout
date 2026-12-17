@@ -54,7 +54,8 @@ for ARCH in arm64 x86_64; do
        && make -j$JOBS >/dev/null && make install_sw DESTDIR="$WORK/stage-$ARCH" >/dev/null)
   fi
 
-  if [ ! -f "$P/qt/lib/libQt6Core.a" ]; then
+  # Qt installs QtCore.framework, not libQt6Core.a: check its CMake package instead.
+  if [ ! -d "$P/qt/lib/cmake/Qt6Core" ]; then
     cmake -S "$QT_SRC" -B "$B/qt" "${common[@]}" ${host[@]+"${host[@]}"} -DCMAKE_INSTALL_PREFIX=$NEUTRAL/qt \
       -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF -DQT_BUILD_BENCHMARKS=OFF \
       -DFEATURE_gui=OFF -DFEATURE_widgets=OFF -DFEATURE_dbus=OFF -DFEATURE_testlib=OFF \
